@@ -1,0 +1,79 @@
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Héros de l'Environnement - Sauver la Ville</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="screen1" class="screen active">
+        <h1 class="main-title">Sauvez votre ville, héros !</h1>
+        <button class="start-btn" onclick="showScreen('screen2')">Commencer la mission</button>
+    </div>
+    <div id="screen2" class="screen">
+        <div class="game-main-title">Mission de tri des déchets</div>
+        <div class="game-header">
+            <div class="game-info">
+                <div class="game-score">Points: <span id="score">0</span>/60</div>
+            </div>
+            <button class="info-btn" onclick="showInstructions()">Comment jouer</button>
+        </div>
+        <div class="waste-container">
+            <div id="wasteDisplay" class="waste-image"></div>
+            <div id="wasteName" class="waste-name">Peau de banane</div>
+        </div>
+        <div class="bins-container">
+            <div class="bin organic" onclick="checkAnswer('organic')">
+                <div class="bin-icon"></div>
+                <div class="bin-name">Déchets alimentaires</div>
+            </div>
+            <div class="bin plastic" onclick="checkAnswer('plastic')">
+                <div class="bin-icon"></div>
+                <div class="bin-name">Déchets plastiques</div>
+            </div>
+            <div class="bin general" onclick="checkAnswer('general')">
+                <div class="bin-icon"></div>
+                <div class="bin-name">Autres déchets</div>
+            </div>
+        </div>
+    </div>
+    <div id="screen3" class="screen">
+        <div class="win-content">
+            <div class="trophy"></div>
+            <h1 class="win-title">Vous avez réussi, héros !</h1>
+            <div class="win-message">Vous avez nettoyé la ville et obtenu 60 points !</div>
+            <button class="restart-btn" onclick="restartGame()">Rejouer</button>
+        </div>
+    </div>
+    <div id="instructionsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeInstructions()">&times;</span>
+            <h2>Comment jouer</h2>
+            <div class="instruction-item">
+                <strong>Objectif:</strong>
+                <p>Trier les déchets dans les bonnes poubelles pour nettoyer la ville</p>
+            </div>
+            <div class="instruction-item">
+                <strong>Comment jouer:</strong>
+                <p>Regardez le déchet en haut puis cliquez sur la bonne poubelle</p>
+            </div>
+            <div class="instruction-item">
+                <strong>Types de poubelles:</strong>
+                <p>Poubelle organique: pour les matières naturelles (fruits, légumes)</p>
+                <p>Poubelle plastique: pour les matières plastiques</p>
+                <p>Poubelle générale: pour les autres matières (papier, verre, métaux)</p>
+            </div>
+            <div class="instruction-item">
+                <strong>Système:</strong>
+                <p>+10 points pour chaque bonne réponse</p>
+                <p>Victoire en obtenant 60 points</p>
+            </div>
+            <button class="modal-close-btn" onclick="closeInstructions()">D'accord, j'ai compris !</button>
+        </div>
+    </div>
+    <div id="feedbackMessage" class="feedback-message"></div>
+    <audio id="correctSound" src="Bravo.mp3" preload="auto"></audio>
+    <audio id="incorrectSound" src="No no.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
